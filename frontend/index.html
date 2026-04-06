@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Movie Match — Find Your Perfect Watch</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-brand">
+      <span class="logo-icon">▶</span>
+      <span class="logo-text">MOVIE<span class="logo-accent">MATCH</span></span>
+    </div>
+    <div class="nav-links">
+      <a href="#" class="nav-link active" data-section="home">Home</a>
+      <a href="#" class="nav-link" data-section="trending">Trending</a>
+      <a href="#" class="nav-link" data-section="latest">Latest</a>
+      <a href="#" class="nav-link" data-section="genres">Genres</a>
+    </div>
+    <div class="nav-actions">
+      <div class="search-wrap">
+        <input type="text" id="searchInput" class="search-input" placeholder="Search movies..." autocomplete="off" />
+        <span class="search-icon">⌕</span>
+      </div>
+      <a href="admin/login.html" class="btn-admin">Admin</a>
+    </div>
+    <button class="nav-toggle" id="navToggle">☰</button>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="hero-bg" id="heroBg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content" id="heroContent">
+      <div class="hero-badge">🔥 Featured Tonight</div>
+      <h1 class="hero-title" id="heroTitle">Discover Your Next Obsession</h1>
+      <p class="hero-desc" id="heroDesc">Curated recommendations powered by mood, genre, and taste. Find exactly what to watch — every single time.</p>
+      <div class="hero-meta" id="heroMeta">
+        <span class="hero-genre" id="heroGenre"></span>
+        <span class="hero-rating" id="heroRating"></span>
+        <span class="hero-year" id="heroYear"></span>
+      </div>
+      <div class="hero-actions">
+        <button class="btn-primary" id="watchNowBtn">▶ Watch Now</button>
+        <button class="btn-secondary" id="randomBtn">🎲 Surprise Me</button>
+      </div>
+    </div>
+    <div class="hero-scroll">↓</div>
+  </section>
+
+  <!-- MOOD FILTER -->
+  <section class="mood-section" id="moodSection">
+    <div class="container">
+      <h2 class="section-title">What's Your <span class="accent">Mood?</span></h2>
+      <div class="mood-grid" id="moodGrid">
+        <button class="mood-btn active" data-mood="all">
+          <span class="mood-emoji">🎬</span>
+          <span>All</span>
+        </button>
+        <button class="mood-btn" data-mood="Happy">
+          <span class="mood-emoji">😄</span>
+          <span>Happy</span>
+        </button>
+        <button class="mood-btn" data-mood="Sad">
+          <span class="mood-emoji">😢</span>
+          <span>Sad</span>
+        </button>
+        <button class="mood-btn" data-mood="Action">
+          <span class="mood-emoji">💥</span>
+          <span>Action</span>
+        </button>
+        <button class="mood-btn" data-mood="Romantic">
+          <span class="mood-emoji">❤️</span>
+          <span>Romantic</span>
+        </button>
+        <button class="mood-btn" data-mood="Thriller">
+          <span class="mood-emoji">😱</span>
+          <span>Thriller</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRENDING -->
+  <section class="movies-section" id="trendingSection">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title"><span class="accent">Trending</span> Now</h2>
+        <span class="section-badge">HOT</span>
+      </div>
+      <div class="movies-grid" id="trendingGrid">
+        <div class="loading-spinner"><div class="spinner"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LATEST -->
+  <section class="movies-section" id="latestSection">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title"><span class="accent">Latest</span> Releases</h2>
+        <span class="section-badge new">NEW</span>
+      </div>
+      <div class="movies-grid" id="latestGrid">
+        <div class="loading-spinner"><div class="spinner"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ALL MOVIES / FILTERED -->
+  <section class="movies-section" id="allSection">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title" id="allSectionTitle">All <span class="accent">Movies</span></h2>
+        <div class="genre-filter-wrap">
+          <select id="genreSelect" class="genre-select">
+            <option value="all">All Genres</option>
+          </select>
+        </div>
+      </div>
+      <div class="movies-grid" id="allGrid">
+        <div class="loading-spinner"><div class="spinner"></div></div>
+      </div>
+      <div class="pagination" id="pagination"></div>
+    </div>
+  </section>
+
+  <!-- MODAL -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal" id="modal">
+      <button class="modal-close" id="modalClose">✕</button>
+      <div class="modal-inner" id="modalInner"></div>
+    </div>
+  </div>
+
+  <!-- WATCHLIST TOAST -->
+  <div class="toast" id="toast"></div>
+
+  <!-- WATCHLIST FAB -->
+  <button class="fab" id="watchlistFab" title="My Watchlist">
+    <span>♥</span>
+    <span class="fab-count" id="fabCount">0</span>
+  </button>
+
+  <!-- WATCHLIST PANEL -->
+  <div class="watchlist-panel" id="watchlistPanel">
+    <div class="watchlist-header">
+      <h3>My Watchlist</h3>
+      <button id="closeWatchlist">✕</button>
+    </div>
+    <div class="watchlist-items" id="watchlistItems"></div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
